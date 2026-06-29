@@ -18,6 +18,7 @@ return new class extends Migration {
 			$table->string('password');
 			$table->text('app_authentication_secret')->nullable();
 			$table->text('app_authentication_recovery_codes')->nullable();
+			$table->boolean('has_email_authentication')->default(false);
 			$table->rememberToken();
 			$table->timestamps();
 		});
