@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Notifications\CustomVerifyEmailAuthentication;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
@@ -53,8 +54,11 @@ class AdminPanelProvider extends PanelProvider
 			  		->regenerableRecoveryCodes(false)
 			  		->brandName('Clube Full-Stack'),
 
+			  	// codeNotification
+			  	// sendCode
 			  	EmailAuthentication::make()
-			  		 ->codeExpiryMinutes(10),
+			  			->codeNotification(CustomVerifyEmailAuthentication::class)
+			  			->codeExpiryMinutes(10),
 			  ], isRequired: true)
 			->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
 			->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
