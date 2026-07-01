@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\MyProfile;
 use App\Notifications\CustomVerifyEmailAuthentication;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Auth\MultiFactor\Email\EmailAuthentication;
@@ -37,7 +38,7 @@ class AdminPanelProvider extends PanelProvider
 		return $panel
 			->default()
 			->id('admin')
-			->profile()
+			->profile(MyProfile::class)
 			->path('admin')
 			->viteTheme('resources/css/filament/admin/theme.css')
 			->login()
@@ -59,7 +60,7 @@ class AdminPanelProvider extends PanelProvider
 			  	EmailAuthentication::make()
 			  			->codeNotification(CustomVerifyEmailAuthentication::class)
 			  			->codeExpiryMinutes(10),
-			  ], isRequired: true)
+			  ], isRequired: false)
 			->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
 			->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
 			->pages([
